@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f5">
   <meta name="description" content="Discover independent shops and locally made products across Rwanda.">
-  <title>Get It Online — Rwanda's local marketplace</title>
+  <title>Serve People online — Rwanda's local marketplace</title>
   <style>
     :root {
       --ink: #17241d;
@@ -80,6 +80,16 @@
     .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
     .link-button { padding: 8px 0; border: 0; color: var(--green); background: none; font-size: 12px; font-weight: 750; }
     .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; }
+    .district-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .district-link { padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; transition: .18s ease; }
+    .district-link:hover { border-color: #8eb69b; background: #f1f7f2; transform: translateY(-2px); }
+    .district-link strong { display: block; font-size: 12px; }
+    .district-link span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .district-hero { padding: 28px; border-radius: 16px; background: var(--mint); }
+    .district-hero h1 { margin: 10px 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -1.6px; }
+    .district-hero p { max-width: 700px; margin: 0; color: #56645a; font-size: 13px; line-height: 1.7; }
+    .district-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+    #district-detail[hidden] { display: none; }
     .category { display: flex; min-height: 125px; flex-direction: column; align-items: center; justify-content: center; gap: 11px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--ink); transition: .18s ease; }
     .category:hover, .category.active { border-color: #8eb69b; background: #f1f7f2; transform: translateY(-2px); }
     .category-icon { width: 49px; height: 49px; display: grid; place-items: center; border-radius: 50%; background: #f1f4ef; font-size: 23px; }
@@ -182,6 +192,7 @@
       .header-actions .text-button { display: none; }
       .benefits { grid-template-columns: repeat(2, 1fr); }
       .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .district-grid { grid-template-columns: repeat(3, 1fr); }
       .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .team-grid { grid-template-columns: repeat(3, 1fr); }
       .hero-copy { width: 61%; padding-left: 34px; }
@@ -218,6 +229,9 @@
       .section-heading h2 { font-size: 21px; }
       .section-heading p { font-size: 10px; }
       .category-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .district-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .district-link { padding: 12px; }
+      .district-hero { padding: 21px; }
       .category { min-height: 103px; gap: 8px; }
       .category-icon { width: 40px; height: 40px; font-size: 19px; }
       .category span:last-child { font-size: 10px; }
@@ -248,7 +262,7 @@
   <div class="announcement"><strong>Made for Rwanda.</strong> Discover independent shops and local finds, all in one place.</div>
   <header class="header">
     <div class="wrap header-main">
-      <a class="brand" href="#" aria-label="Get It Online home"><span class="brand-mark">G</span><span>get it <em>online</em></span></a>
+      <a class="brand" href="#" aria-label="Serve People online home"><span class="brand-mark">S</span><span>Serve People <em>online</em></span></a>
       <form class="search" id="search-form" role="search">
         <label class="sr-only" for="search-input">Search products and shops</label>
         <input id="search-input" type="search" placeholder="Search products, shops and more..." autocomplete="off">
@@ -263,6 +277,7 @@
       <div class="wrap nav-inner">
         <a href="#products">Shop all</a>
         <a href="#categories">Categories</a>
+        <a href="#districts">Districts</a>
         <a href="#shops">Local shops</a>
         <a href="#about">About us &amp; our team</a>
         <span class="nav-spacer"></span>
@@ -292,6 +307,20 @@
       <div class="benefit"><span class="benefit-icon">↗</span><div><strong>Room to grow</strong><span>For Rwanda's entrepreneurs</span></div></div>
     </section>
 
+    <section class="section wrap" id="district-detail" hidden aria-live="polite">
+      <div class="district-hero">
+        <span class="eyebrow" id="district-province"></span>
+        <h1 id="district-title"></h1>
+        <p id="district-description"></p>
+        <div class="district-actions"><a class="button button-primary" href="#shops">Browse this district's shops →</a><a class="button button-light" href="#districts">View all 30 districts</a></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="districts">
+      <div class="section-heading"><div><span class="eyebrow">Explore Rwanda</span><h2>Shop by district</h2><p>Each district page brings together local sample shops and school supplies listings.</p></div></div>
+      <div class="district-grid" id="district-grid"></div>
+    </section>
+
     <section class="section wrap" id="categories">
       <div class="section-heading"><div><span class="eyebrow">A little bit of everything</span><h2>Explore categories</h2><p>Browse what catches your eye.</p></div><button class="link-button" id="clear-category" type="button">View all products →</button></div>
       <div class="category-grid" id="category-grid"></div>
@@ -314,7 +343,7 @@
 
     <section class="section wrap" id="about">
       <div class="about-grid">
-        <div class="about-copy"><span class="eyebrow">About us &amp; our team</span><h2>Local businesses deserve a bigger stage.</h2><p>Get It Online is a marketplace concept created to connect shoppers with independent businesses across Rwanda. We want discovering local shops to feel easy, welcoming and full of possibility—wherever you are.</p><p>We believe that helping local entrepreneurs reach more people can open new opportunities for businesses and communities alike.</p></div>
+        <div class="about-copy"><span class="eyebrow">About us &amp; our team</span><h2>Local businesses deserve a bigger stage.</h2><p>Serve People online is a marketplace concept created to connect shoppers with independent businesses across Rwanda. We want discovering local shops to feel easy, welcoming and full of possibility—wherever you are.</p><p>We believe that helping local entrepreneurs reach more people can open new opportunities for businesses and communities alike.</p></div>
         <div class="mission-list">
           <div class="mission"><strong>Our mission</strong><span>Make it easier for people to discover Rwandan shops and for local businesses to reach new customers.</span></div>
           <div class="mission"><strong>Our vision</strong><span>A connected marketplace where local enterprise can grow and thrive across Rwanda.</span></div>
@@ -331,12 +360,12 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-grid">
-        <div><a class="brand" href="#"><span class="brand-mark">G</span><span>get it <em>online</em></span></a><p>A marketplace concept connecting shoppers with independent businesses across Rwanda.</p></div>
+        <div><a class="brand" href="#"><span class="brand-mark">S</span><span>Serve People <em>online</em></span></a><p>A marketplace concept connecting shoppers with independent businesses across Rwanda.</p></div>
         <div><h3>Discover</h3><a href="#products">Shop products</a><a href="#categories">Browse categories</a><a href="#shops">Local shops</a></div>
         <div><h3>Get to know us</h3><a href="#about">About us</a><a href="#team">Our team</a><a href="#seller-button">Sell with us</a></div>
         <div><h3>Information</h3><a href="#" data-info="Privacy policy">Privacy policy</a><a href="#" data-info="Terms and conditions">Terms and conditions</a><a href="#" data-info="Frequently asked questions">Frequently asked questions</a></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Get It Online. Marketplace preview.</span><span>Products and shops shown are sample demonstration data.</span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Serve People online. Marketplace preview.</span><span>Products and shops shown are sample demonstration data.</span></div>
     </div>
   </footer>
 
@@ -379,9 +408,11 @@
         product.imageUrl = "https://images.unsplash.com/" + product.image + "?auto=format&fit=crop&w=700&q=80";
         return product;
       });
+      const schoolImage = "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80";
       const categories = [
         ["All finds", "✳"], ["Fashion", "◈"], ["Home & Living", "⌂"],
-        ["Food & Drink", "☕"], ["Beauty & Care", "❋"], ["Art & Stationery", "✎"]
+        ["Food & Drink", "☕"], ["Beauty & Care", "❋"], ["Art & Stationery", "✎"],
+        ["School Materials", "▤"]
       ];
       const shops = [
         { name: "Imigongo House", district: "Huye", category: "Art & homewares", icon: "▧", count: 2 },
@@ -391,6 +422,25 @@
         { name: "Akagera Gold", district: "Kayonza", category: "Local pantry", icon: "✿", count: 1 },
         { name: "Umucyo Botanicals", district: "Musanze", category: "Botanical care", icon: "❋", count: 2 }
       ];
+      Object.keys(districts).forEach(function (province) {
+        districts[province].forEach(function (district) {
+          const suffix = district.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          const shopName = "Demo School Supplies - " + district;
+          shops.push({ name: shopName, district: district, category: "School materials", icon: "S", count: 1, demo: true });
+          products.push({
+            id: "school-pack-" + suffix,
+            name: "School essentials starter pack",
+            category: "School Materials",
+            price: 6500,
+            shop: shopName,
+            district: district,
+            icon: "S",
+            rating: "New",
+            tag: "Demo listing",
+            imageUrl: schoolImage
+          });
+        });
+      });
       const team = [
         ["Munezero Isaac", "Creator, Manager, Director and CEO"],
         ["Habineza Didier", "In charge of Finance"],
@@ -438,6 +488,55 @@
           select.appendChild(group);
         });
       }
+      function districtSlug(district) {
+        return district.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
+      function provinceForDistrict(district) {
+        return Object.keys(districts).find(function (province) {
+          return districts[province].indexOf(district) !== -1;
+        }) || "";
+      }
+      function renderDistrictDirectory() {
+        document.getElementById("district-grid").innerHTML = Object.keys(districts).map(function (province) {
+          return districts[province].map(function (district) {
+            return '<a class="district-link" href="#district/' + districtSlug(district) + '" aria-label="Browse shops in ' + escapeHtml(district) + '"><strong>' + escapeHtml(district) + '</strong><span>' + escapeHtml(province) + ' · View district shops →</span></a>';
+          }).join("");
+        }).join("");
+      }
+      function syncDistrictRoute() {
+        const route = decodeURIComponent(window.location.hash.slice(1));
+        const match = route.match(/^district\/([a-z0-9-]+)$/i);
+        const district = match && Object.keys(districts).reduce(function (found, province) {
+          return found || districts[province].find(function (name) { return districtSlug(name) === match[1].toLowerCase(); });
+        }, "");
+        const detail = document.getElementById("district-detail");
+        detail.hidden = !district;
+        document.title = district ? district + " Shops | Serve People online" : "Serve People online — Rwanda's local marketplace";
+        if (!district) return;
+
+        const changedDistrict = state.district !== district;
+        state.district = district;
+        state.province = provinceForDistrict(district);
+        if (changedDistrict) {
+          state.category = "";
+          state.query = "";
+          document.getElementById("search-input").value = "";
+        }
+        document.getElementById("province-filter").value = state.province;
+        document.getElementById("district-filter").value = district;
+        document.getElementById("district-province").textContent = state.province;
+        document.getElementById("district-title").textContent = "Shop local in " + district;
+        document.getElementById("district-description").textContent = "Explore sample shops and school materials in " + district + ". Listings on this district page are demonstration data, created to preview how local businesses could be discovered.";
+        renderCategories();
+        renderFilters();
+        renderProducts();
+        renderShops();
+        if (changedDistrict) {
+          window.requestAnimationFrame(function () {
+            detail.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
       function renderCategories() {
         document.getElementById("category-grid").innerHTML = categories.slice(1).map(function (item) {
           const active = state.category === item[0] ? " active" : "";
@@ -461,8 +560,10 @@
       }
       function renderProducts() {
         const matches = matchingProducts();
-        document.getElementById("products-heading").textContent = state.query ? "Search results" : state.category || "Discover something good";
-        document.getElementById("product-grid").innerHTML = matches.length ? matches.map(function (product) {
+        const isFeaturedView = !state.category && !state.province && !state.district && !state.query;
+        const visibleProducts = isFeaturedView ? matches.slice(0, 12) : matches;
+        document.getElementById("products-heading").textContent = state.query ? "Search results" : state.category || (state.district ? "Shop in " + state.district : "Discover something good");
+        document.getElementById("product-grid").innerHTML = visibleProducts.length ? visibleProducts.map(function (product) {
           const saved = state.wishlist[product.id];
           return '<article class="product-card"><div class="product-image"><img src="' + product.imageUrl + '" alt="' + escapeHtml(product.name) + '" loading="lazy"><span class="product-tag">' + escapeHtml(product.tag) + '</span><button type="button" class="heart' + (saved ? " saved" : "") + '" data-wishlist="' + product.id + '" aria-label="' + (saved ? "Remove from" : "Add to") + ' wishlist">' + (saved ? "♥" : "♡") + '</button></div><div class="product-info"><div class="shop-line"><span class="shop-dot">' + escapeHtml(product.icon) + '</span>' + escapeHtml(product.shop) + ' · ' + escapeHtml(product.district) + '</div><h3 class="product-name">' + escapeHtml(product.name) + '</h3><div class="rating">★ ' + product.rating + '<span>· demo rating</span></div><div class="product-bottom"><span class="price">' + formatPrice(product.price) + '</span><button class="add-button" type="button" data-add="' + product.id + '" aria-label="Add ' + escapeHtml(product.name) + ' to bag">+</button></div></div></article>';
         }).join("") : '<div class="empty-state">No sample products match those filters. Try another district or search.</div>';
@@ -558,20 +659,33 @@
         renderProducts();
       });
       document.getElementById("province-filter").addEventListener("change", function (event) {
+        const wasDistrictPage = /^#district\//i.test(window.location.hash);
         state.province = event.target.value;
         state.district = "";
+        state.category = "";
+        state.query = "";
+        document.getElementById("search-input").value = "";
         document.getElementById("district-filter").value = "";
+        renderCategories();
+        renderFilters();
         renderProducts();
         renderShops();
+        if (wasDistrictPage) window.location.hash = "districts";
       });
       document.getElementById("district-filter").addEventListener("change", function (event) {
         state.district = event.target.value;
-        state.province = Object.keys(districts).find(function (province) {
-          return districts[province].indexOf(state.district) !== -1;
-        }) || "";
+        state.province = provinceForDistrict(state.district);
         document.getElementById("province-filter").value = state.province;
+        state.category = "";
+        state.query = "";
+        document.getElementById("search-input").value = "";
+        renderCategories();
+        renderFilters();
         renderProducts();
         renderShops();
+        const targetHash = state.district ? "#district/" + districtSlug(state.district) : "#districts";
+        if (window.location.hash === targetHash) syncDistrictRoute();
+        else window.location.hash = targetHash;
       });
       document.getElementById("category-grid").addEventListener("click", function (event) {
         const button = event.target.closest("[data-category]");
@@ -653,12 +767,15 @@
       });
       document.getElementById("year").textContent = new Date().getFullYear();
       initDistricts();
+      renderDistrictDirectory();
       renderCategories();
       renderFilters();
       renderProducts();
       renderShops();
       renderTeam();
       renderCart();
+      window.addEventListener("hashchange", syncDistrictRoute);
+      syncDistrictRoute();
     }());
   </script>
 </body>
