@@ -144,6 +144,91 @@
     .team-avatar { width: 49px; height: 49px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 50%; color: var(--green); background: #e9f2ec; font-size: 14px; font-weight: 800; }
     .team-card h3 { margin: 0 0 5px; font-size: 12px; }
     .team-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .team-card.featured-leader {
+      grid-column: 1 / -1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      overflow: hidden;
+      min-height: 190px;
+      padding: 30px 34px;
+      border: 1px solid #b8d5c0;
+      border-radius: 18px;
+      background: radial-gradient(circle at 88% 12%, #ffffff30 0 13%, transparent 13.5%),
+                  linear-gradient(120deg, #123f2c 0%, #176b48 58%, #27865b 100%);
+      box-shadow: 0 18px 42px rgba(16, 83, 58, .18);
+      color: #fff;
+    }
+    .team-card.featured-leader:after {
+      content: "✦";
+      position: absolute;
+      right: 35px;
+      bottom: -54px;
+      color: #ffffff12;
+      font-size: 190px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .team-card.featured-leader .team-avatar {
+      width: 104px;
+      height: 104px;
+      flex: 0 0 104px;
+      margin: 0;
+      border: 3px solid #ffffffb8;
+      border-radius: 27px;
+      color: #15583c;
+      background: linear-gradient(145deg, #f8fff9, #cfe8d5);
+      box-shadow: 0 8px 24px #092d1d55;
+      font-size: 29px;
+    }
+    .team-card.featured-leader .leader-copy { position: relative; z-index: 1; }
+    .team-card.featured-leader .leader-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border: 1px solid #ffffff45;
+      border-radius: 99px;
+      color: #e7f7eb;
+      background: #ffffff17;
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .team-card.featured-leader .leader-label:before { content: "✦"; color: #f4c879; }
+    .team-card.featured-leader h3 {
+      margin: 0 0 7px;
+      color: #fff;
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
+    .team-card.featured-leader p {
+      color: #d8ebdd;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .team-card.featured-leader .leader-note {
+      display: block;
+      margin-top: 11px;
+      color: #b9ddc4;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .04em;
+    }
+    @media (max-width: 590px) {
+      .team-card.featured-leader { gap: 15px; min-height: 150px; padding: 20px 17px; }
+      .team-card.featured-leader .team-avatar {
+        width: 70px; height: 70px; flex-basis: 70px;
+        border-radius: 20px; font-size: 21px;
+      }
+      .team-card.featured-leader h3 { font-size: 20px; }
+      .team-card.featured-leader p { font-size: 10px; }
+      .team-card.featured-leader:after { right: 8px; font-size: 125px; }
+    }
     .footer { margin-top: 45px; padding: 37px 0 22px; color: #e9f0e9; background: #17291f; }
     .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
     .footer .brand { color: #fff; }
@@ -580,6 +665,9 @@
       function renderTeam() {
         document.getElementById("team-grid").innerHTML = team.map(function (member) {
           const initials = member[0].split(" ").slice(0, 2).map(function (part) { return part.charAt(0); }).join("");
+          if (member[0] === "Munezero Isaac") {
+            return '<article class="team-card featured-leader"><div class="team-avatar" aria-hidden="true">' + escapeHtml(initials) + '</div><div class="leader-copy"><span class="leader-label">Team leadership</span><h3>' + escapeHtml(member[0]) + '</h3><p>' + escapeHtml(member[1]) + '</p><span class="leader-note">Leading the vision of Serve People online</span></div></article>';
+          }
           return '<article class="team-card"><div class="team-avatar" aria-hidden="true">' + escapeHtml(initials) + '</div><h3>' + escapeHtml(member[0]) + '</h3><p>' + escapeHtml(member[1]) + '</p></article>';
         }).join("");
       }
